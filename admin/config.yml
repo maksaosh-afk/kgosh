@@ -1,0 +1,19 @@
+backend:
+  name: git-gateway
+  branch: main
+
+media_folder: "images"
+public_folder: "/images"
+
+collections:
+  - name: "news"
+    label: "Жаңылыктар"
+    folder: "content/news"
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - {label: "Аталыш", name: "title", widget: "string"}
+      - {label: "Дата", name: "date", widget: "datetime"}
+      - {label: "Сүрөт", name: "image", widget: "image"}
+      - {label: "Кыскача маалымат", name: "description", widget: "text"}
+      - {label: "Толук текст", name: "body", widget: "markdown"}
