@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="ky">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Толук маалымат — KG VIP IT</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap');
+
+  :root{
+    --bg:#0a0714;
+    --bg2:#0d0a1c;
+    --card:rgba(255,255,255,0.045);
+    --card-hover:rgba(255,255,255,0.07);
+    --border:rgba(255,255,255,0.09);
+    --text:#f5f3ff;
+    --muted:#9992ad;
+    --purple:#7c3aed;
+    --purple2:#a855f7;
+    --blue:#3b82f6;
+    --pink:#ec4899;
+    --green:#25d366;
+    --tg:#29a9eb;
+    --yellow:#fbbf24;
+  }
+
+  *{box-sizing:border-box; margin:0; padding:0;}
+
+  body{
+    background:
+      radial-gradient(ellipse 600px 400px at 20% 0%, rgba(124,58,237,0.25), transparent 60%),
+      radial-gradient(ellipse 500px 400px at 100% 15%, rgba(59,130,246,0.18), transparent 55%),
+      var(--bg);
+    color:var(--text);
+    font-family:'Manrope', sans-serif;
+    padding-bottom:78px;
+  }
+
+  .wrap{ max-width:520px; margin:0 auto; padding:0 20px; }
+
+  header{
+    display:flex; align-items:center; gap:14px;
+    padding:18px 20px;
+    position:sticky; top:0; z-index:20;
+    background:rgba(10,7,20,0.85);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--border);
+  }
+  .back-btn{
+    width:36px; height:36px; border-radius:11px;
+    background:var(--card); border:1px solid var(--border);
+    display:flex; align-items:center; justify-content:center;
+    color:var(--text); text-decoration:none; font-size:16px; flex-shrink:0;
+  }
+  .logo{ display:flex; align-items:center; gap:8px; font-weight:800; font-size:16px; }
+  .logo .brackets{ color:var(--purple2); }
+
+  .content{ padding-top:28px; }
+
+  .detail-icon{
+    width:64px; height:64px; border-radius:18px;
+    display:flex; align-items:center; justify-content:center;
+    font-size:28px; margin-bottom:20px;
+  }
+  .ib-purple{ background:rgba(124,58,237,0.18); color:#c4b5fd; }
+  .ib-blue{ background:rgba(59,130,246,0.18); color:#93c5fd; }
+  .ib-pink{ background:rgba(236,72,153,0.18); color:#f9a8d4; }
+  .ib-green{ background:rgba(34,197,94,0.18); color:#86efac; }
+  .ib-yellow{ background:rgba(251,191,36,0.18); color:#fde68a; }
+
+  .content h1{ font-size:26px; font-weight:800; line-height:1.25; margin-bottom:14px; }
+  .content p.lead{ font-size:15px; color:var(--muted); line-height:1.7; margin-bottom:26px; }
+
+  .points{ display:flex; flex-direction:column; gap:12px; margin-bottom:32px; }
+  .point{
+    display:flex; gap:12px; align-items:flex-start;
+    background:var(--card); border:1px solid var(--border); border-radius:14px;
+    padding:14px 16px;
+    font-size:14px; line-height:1.55;
+  }
+  .point .dot{
+    width:8px; height:8px; border-radius:50%;
+    background:var(--purple2); margin-top:6px; flex-shrink:0;
+  }
+
+  .btn{
+    display:flex; align-items:center; justify-content:center;
+    font-weight:700; font-size:15px;
+    padding:15px 20px; border-radius:12px;
+    border:none; cursor:pointer; text-decoration:none; color:#fff;
+    width:100%;
+  }
+  .btn-primary{ background:linear-gradient(135deg, var(--purple), var(--blue)); }
+  .btn-outline{
+    background:transparent; color:var(--text);
+    border:1px solid var(--border); margin-top:10px;
+  }
+
+  .related{ margin-top:36px; }
+  .related h2{ font-size:16px; font-weight:800; margin-bottom:14px; }
+  .related-list{ display:flex; flex-direction:column; gap:10px; }
+  .related-item{
+    display:flex; align-items:center; gap:12px;
+    background:var(--card); border:1px solid var(--border); border-radius:14px;
+    padding:13px 15px; text-decoration:none; color:var(--text);
+    font-size:13.5px; font-weight:600;
+  }
+  .related-item .ri-icon{
+    width:30px; height:30px; border-radius:9px;
+    display:flex; align-items:center; justify-content:center; font-size:14px; flex-shrink:0;
+  }
+
+  .not-found{ padding-top:60px; text-align:center; }
+  .not-found h1{ font-size:20px; margin-bottom:10px; }
+  .not-found p{ color:var(--muted); font-size:14px; margin-bottom:22px; }
+
+  .bottom-bar{
+    position:fixed; bottom:0; left:0; right:0; z-index:30;
+    display:flex; gap:8px; padding:10px 16px;
+    background:rgba(10,7,20,0.9); backdrop-filter:blur(10px);
+    border-top:1px solid var(--border);
+  }
+  .bottom-bar a{
+    flex:1; display:flex; align-items:center; justify-content:center; gap:6px;
+    padding:12px 8px; border-radius:12px; font-size:13px; font-weight:700; color:#fff;
+    text-decoration:none;
+  }
+  .bb-call{ background:linear-gradient(135deg, var(--purple), var(--blue)); }
+  .bb-wa{ background:var(--green); }
+  .bb-tg{ background:var(--tg); }
+
+  /* ===== Кыймыл эффекттер / Motion ===== */
+  @keyframes fadeUp{ from{ opacity:0; transform:translateY(22px);} to{ opacity:1; transform:translateY(0);} }
+  @keyframes glowPulse{ 0%,100%{ box-shadow:0 0 26px rgba(124,58,237,0.3);} 50%{ box-shadow:0 0 48px rgba(124,58,237,0.55);} }
+  @keyframes slideInLeft{ from{ opacity:0; transform:translateX(-10px);} to{ opacity:1; transform:translateX(0);} }
+
+  .back-btn{ transition: transform 0.18s ease, background 0.18s ease; }
+  .back-btn:hover{ transform:translateX(-3px); background:var(--card-hover); }
+  .back-btn:active{ transform:scale(0.92); }
+
+  .detail-icon{ animation: fadeUp 0.55s ease both, glowPulse 2.6s ease-in-out 0.6s infinite; }
+  .content h1{ animation: fadeUp 0.6s ease 0.08s both; }
+  .content p.lead{ animation: fadeUp 0.6s ease 0.16s both; }
+
+  .point{
+    opacity:0; animation: slideInLeft 0.45s ease forwards;
+    transition: transform 0.2s ease, background 0.2s ease;
+  }
+  .point:hover{ transform:translateX(4px); background:var(--card-hover); }
+
+  .btn{ transition: transform 0.18s ease, filter 0.18s ease; }
+  .btn:hover{ transform:translateY(-2px); filter:brightness(1.08); }
+  .btn:active{ transform:translateY(0) scale(0.97); }
+
+  .related-item{ transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease; opacity:0; animation: fadeUp 0.5s ease forwards; }
+  .related-item:hover{ transform:translateY(-2px); background:var(--card-hover); border-color:rgba(168,85,247,0.3); }
+  .related-item:active{ transform:scale(0.97); }
+
+  .bottom-bar a{ transition: transform 0.15s ease, filter 0.15s ease; }
+  .bottom-bar a:active{ transform:scale(0.93); filter:brightness(1.1); }
+
+  .not-found{ animation: fadeUp 0.5s ease both; }
+
+  @media (prefers-reduced-motion: reduce){
+    *, *::before, *::after{ animation:none !important; transition:none !important; }
+  }
+
+  /* ===== Дайыма көрүнүүчү кыймылдар ===== */
+  @keyframes auroraShift{
+    0%{ background-position: 0% 0%, 100% 100%; }
+    50%{ background-position: 30% 20%, 70% 80%; }
+    100%{ background-position: 0% 0%, 100% 100%; }
+  }
+  body{
+    background-size: 180% 180%, 180% 180%, 100% 100%;
+    animation: auroraShift 16s ease-in-out infinite;
+  }
+
+  @keyframes shimmerSweep{
+    0%{ transform: translateX(-120%) skewX(-15deg); }
+    100%{ transform: translateX(220%) skewX(-15deg); }
+  }
+  .btn-primary{ position:relative; overflow:hidden; }
+  .btn-primary::after{
+    content:''; position:absolute; top:0; left:0; width:40%; height:100%;
+    background:linear-gradient(90deg, transparent, rgba(255,255,255,0.35), transparent);
+    animation: shimmerSweep 3.2s ease-in-out infinite;
+  }
+
+  @keyframes navBounce{
+    0%,100%{ transform:translateY(0); }
+    50%{ transform:translateY(-3px); }
+  }
+  .bottom-bar a{ animation: navBounce 3s ease-in-out infinite; }
+  .bb-call{ animation-delay:0s; }
+  .bb-wa{ animation-delay:0.3s; }
+  .bb-tg{ animation-delay:0.6s; }
+
+  @media (prefers-reduced-motion: reduce){
+    body{ animation:none !important; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <a href="index.html" class="back-btn">←</a>
+  <div class="logo"><span class="brackets">&lt;/&gt;</span> KG VIP IT</div>
+</header>
+
+<div class="wrap">
+  <div class="content" id="content">
+    <!-- JS менен толтурулат -->
+  </div>
+
+  <div class="related" id="relatedWrap" style="display:none;">
+    <h2>Дагы карап көрүңүз</h2>
+    <div class="related-list" id="relatedList"></div>
+  </div>
+</div>
+
+<div class="bottom-bar">
+  <a class="bb-call" href="tel:+996554207092">📞 Чалуу</a>
+  <a class="bb-wa" href="https://wa.me/996554207092" target="_blank">💬 WhatsApp</a>
+  <a class="bb-tg" href="https://t.me/" target="_blank">✈️ Telegram</a>
+</div>
+
+<script>
+  const infoData = {
+    automation:{ icon:'⚙️', bg:'ib-purple', title:'Автоматташтыруу', lead:'Кайталанып туруучу тапшырмаларды AI менен убакытты үнөмдөп аткарууну үйрөнөсүз.', points:[
+      'Email жана билдирүүлөргө автоматтык жооп жазуу',
+      'Күнүмдүк отчетторду өзү түзүүчү скрипттер',
+      'Тапшырмаларды пландаштыруу жана эскертүү системалары',
+      'Такрарланган иштерди AI агенттерине өткөрүп берүү'
+    ]},
+    analytics:{ icon:'📈', bg:'ib-blue', title:'Маалыматты талдоо', lead:'Чоң көлөмдөгү маалыматтан бизнес үчүн маанилүү тыянактарды AI менен таба билесиз.', points:[
+      'Excel жана таблицалардан тенденцияларды аныктоо',
+      'Сатуу, трафик жана каржы отчетторун талдоо',
+      'AI менен график жана визуализация түзүү',
+      'Божомолдоо (прогноз) жана чечим кабыл алууга жардам'
+    ]},
+    content:{ icon:'📝', bg:'ib-pink', title:'Текст жана контент', lead:'AI куралдары менен сапаттуу, окурманды тарткан тексттерди тез убакытта жазууну үйрөнөсүз.', points:[
+      'Блог, макала жана social media посттору',
+      'Сатуу тексттери жана жарнама скрипттери',
+      'SEO үчүн оптималдаштырылган контент',
+      'Кайра иштетүү жана редакциялоо ыкмалары'
+    ]},
+    design:{ icon:'🎨', bg:'ib-green', title:'Сүрөт жана дизайн', lead:'AI генераторлору менен профессионал деңгээлдеги визуалдарды дизайнер болбосоңуз да түзө аласыз.', points:[
+      'Логотип, баннер жана социалдык медиа дизайн',
+      'Продукт сүрөттөрү жана иллюстрациялар',
+      'Бренд стилине ылайык визуалдар түзүү',
+      'Midjourney, DALL-E сыяктуу куралдарды колдонуу'
+    ]},
+
+    chatgpt:{ icon:'💬', bg:'ib-purple', title:'ChatGPT', lead:'Тексттик AI жардамчы — суроого жооп берүү, жазуу, талдоо жана коддоо үчүн эң кеңири колдонулган курал.', points:[
+      'Диалог түрүндө суроолорго терең жооп берет',
+      'Макала, кат, код жана пландарды түзөт',
+      'Тил үйрөнүү жана котормо үчүн колдонулат',
+      'Курста промпт жазуунун негиздерин үйрөнөсүз'
+    ]},
+    midjourney:{ icon:'🖼️', bg:'ib-pink', title:'Midjourney', lead:'Текст боюнча жогорку сапаттагы сүрөт жана иллюстрация түзүүчү AI генератор.', points:[
+      'Реалисттик жана көркөм стилдеги сүрөттөр',
+      'Продукт, персонаж жана концепт-арт түзүү',
+      'Discord аркылуу иштейт',
+      'Курста промпт стилин тандоону үйрөнөсүз'
+    ]},
+    stablediffusion:{ icon:'🎨', bg:'ib-blue', title:'Stable Diffusion', lead:'Ачык булактуу сүрөт генерациялоо модели, өзүңүздүн компьютериңизде да иштете аласыз.', points:[
+      'Толук ыңгайлаштырылуучу сүрөт генерациясы',
+      'Өздүк моделдерди үйрөтүү мүмкүнчүлүгү',
+      'Акысыз жана ачык изилдөө үчүн ыңгайлуу',
+      'Дизайнерлер үчүн кеңири мүмкүнчүлүктөр'
+    ]},
+    claude:{ icon:'✳️', bg:'ib-yellow', title:'Claude AI', lead:'Узун тексттерди талдоого жана коддоого күчтүү, ишенимдүү AI жардамчы.', points:[
+      'Документтерди талдоо жана жыйынтыктоо',
+      'Код жазуу жана мүчүлүштүктөрдү оңдоо',
+      'Узун жана татаал тапшырмаларды аткаруу',
+      'Курста Claude менен иштөөнү да үйрөнөсүз'
+    ]},
+    notion:{ icon:'🗒️', bg:'ib-purple', title:'Notion AI', lead:'Notion ичинде түздөн-түз иштеген жазуу жана уюштуруу жардамчысы.', points:[
+      'Жазууларды кыскартуу жана түзөтүү',
+      'Тапшырмаларды жана долбоорлорду пландаштыруу',
+      'Тезистерден толук документ түзүү',
+      'Командалык иш үчүн ыңгайлуу'
+    ]},
+    runway:{ icon:'🎬', bg:'ib-blue', title:'Runway', lead:'Видео түзүү жана монтаждоо үчүн заманбап AI куралы.', points:[
+      'Текст боюнча видео генерациялоо',
+      'Видеону редакциялоо жана эффект кошуу',
+      'Фон алмаштыруу жана объект өчүрүү',
+      'Реклама жана социалдык медиа видеолору үчүн'
+    ]},
+    canva:{ icon:'🖌️', bg:'ib-green', title:'Canva AI', lead:'Дизайн платформасынын ичиндеги AI куралдары менен тез жана оңой дизайн түзүү.', points:[
+      'Шаблондор аркылуу тез дизайн жасоо',
+      'AI менен сүрөт түзүү жана редакциялоо',
+      'Презентация, баннер, пост дизайндары',
+      'Баштоочулар үчүн эң ыңгайлуу курал'
+    ]},
+    dalle:{ icon:'🌌', bg:'ib-pink', title:'DALL-E', lead:'OpenAI\'дин текст боюнча сүрөт түзүүчү белгилүу AI модели.', points:[
+      'Так жана деталдуу сүрөт генерациясы',
+      'ChatGPT менен интеграцияланган',
+      'Идеяларды тез визуалдаштырууга ыңгайлуу',
+      'Дизайн жана маркетинг үчүн колдонулат'
+    ]},
+
+    fromzero:{ icon:'🎓', bg:'ib-purple', title:'Нөлдөн эксперттке чейин', lead:'Эч кандай тажрыйбасы жок адам да түшүнө турган, кадам сайын өнүккөн программа.', points:[
+      'Негизги түшүнүктөрдөн башталат',
+      'Татаал темалар жөнөкөй тилде түшүндүрүлөт',
+      'Ар бир сабак мурункуга негизделет',
+      'Курстун аягында өз алдынча долбоор жасай аласыз'
+    ]},
+    practical:{ icon:'🛠️', bg:'ib-blue', title:'Практикалык окутуу', lead:'Теория аз, практика көп — ар бир сабакта колуңуз менен иштейсиз.', points:[
+      'Реалдуу мисалдар жана кейстер',
+      'Ар бир темадан кийин тапшырма',
+      'Топтогу башка окуучулар менен алмашуу',
+      'Иш жүзүндөгү долбоорлор менен бекитүү'
+    ]},
+    support:{ icon:'🎧', bg:'ib-pink', title:'Жеке колдоо', lead:'Окуу процессинде жалгыз калбайсыз — суроолоруңузга дайыма жооп аласыз.', points:[
+      'Инструктор менен түз байланыш',
+      'Чат аркылуу тез жооп берүү',
+      'Жеке кыйынчылыктарды чогуу чечүү',
+      'Мотивацияны колдоо үчүн үзгүлтүксүз байланыш'
+    ]},
+    certificate:{ icon:'🏆', bg:'ib-yellow', title:'Сертификат', lead:'Курсту ийгиликтүү аяктагандар расмий сертификат менен сыйланат.', points:[
+      'Резюмеге кошууга болот',
+      'Билимиңизди тастыктайт',
+      'Иш издөөдө артыкчылык берет',
+      'Курс тапшырмаларын аткаргандан кийин берилет'
+    ]},
+
+    students:{ icon:'🎓', bg:'ib-purple', title:'Студенттер', lead:'Окуу жүгүн жеңилдетип, келечектеги кесипке даяр болуу үчүн AI негиздерин үйрөнөсүз.', points:[
+      'Курстук жана дипломдук иштерге жардам',
+      'Изилдөө жана конспект түзүүнү тездетүү',
+      'Келечектеги жумуш рыногуна даярдануу'
+    ]},
+    entrepreneurs:{ icon:'💼', bg:'ib-blue', title:'Ишкерлер', lead:'Бизнесиңизди AI менен автоматташтырып, чыгымдарды азайтып, өсүшүн тездетесиз.', points:[
+      'Маркетинг жана сатууну автоматташтыруу',
+      'Кардарлар менен байланышты жеңилдетүү',
+      'Чыгымдарды кыскартуу жана эффективдүүлүктү жогорулатуу'
+    ]},
+    marketers:{ icon:'📣', bg:'ib-pink', title:'Маркетологдор', lead:'Реклама текстеринен тартып визуалдарга чейин AI менен тезирээк түзөсүз.', points:[
+      'Рекламалык кампанияларды тез даярдоо',
+      'Аудиторияны талдоо жана сегменттөө',
+      'Контент планды AI менен түзүү'
+    ]},
+    designers:{ icon:'🎨', bg:'ib-green', title:'Дизайнерлер', lead:'AI куралдары менен идея издөө жана прототип жасоо процессин тездетесиз.', points:[
+      'Ыкчам концепт жана прототип түзүү',
+      'Стилдерди тез сынап көрүү',
+      'Кардарга көбүрөөк вариант сунуштоо'
+    ]},
+    developers:{ icon:'💻', bg:'ib-yellow', title:'Программисттер', lead:'Код жазууну, тестирлөөнү жана мүчүлүштүктөрдү табууну AI менен тездетесиз.', points:[
+      'Код автозаполнение жана рефакторинг',
+      'Тез документация жана комментарий жазуу',
+      'Жаңы технологияларды тезирээк үйрөнүү'
+    ]},
+    everyone:{ icon:'👥', bg:'ib-purple', title:'Баарына үчүн', lead:'Кесибиңизге карабай, AI бүгүнкү күндө ар бир адамга керектүү көндүм болуп калды.', points:[
+      'Күнүмдүк турмушта убакыт үнөмдөйсүз',
+      'Жаңы кесипке өтүү мүмкүнчүлүгү',
+      'Санарип сабаттуулукту жогорулатасыз'
+    ]},
+
+    writetext:{ icon:'📄', bg:'ib-purple', title:'Текст жазуу', lead:'Макала, пост, сценарий жана башка тексттик контентти AI менен тез жана сапаттуу жазасыз.', points:[
+      'Блог жана социалдык медиа посттору',
+      'Сатуу жана жарнама тексттери',
+      'Скрипт жана сценарийлер'
+    ]},
+    imagegen:{ icon:'🖼️', bg:'ib-pink', title:'Сүрөт түзүү', lead:'Дизайнер болбосоңуз да, уникалдуу сүрөт жана визуалдарды AI менен түзөсүз.', points:[
+      'Продукт жана баннер сүрөттөрү',
+      'Иллюстрация жана концепт-арт',
+      'Бренд визуалдарын түзүү'
+    ]},
+    videogen:{ icon:'🎬', bg:'ib-blue', title:'Видео түзүү', lead:'AI куралдары менен видео монтаждоо жана генерациялоону үйрөнөсүз.', points:[
+      'Текстен видео түзүү',
+      'Видеону автоматтык монтаждоо',
+      'Субтитр жана эффект кошуу'
+    ]},
+    dataanalysis:{ icon:'📊', bg:'ib-green', title:'Маалымат талдоо', lead:'Санариптик маалыматтардан отчет жана графиктерди AI менен тез даярдайсыз.', points:[
+      'Excel жана таблицаларды талдоо',
+      'Визуалдык отчеттор түзүү',
+      'Тенденцияларды аныктоо'
+    ]},
+    codegen:{ icon:'💻', bg:'ib-yellow', title:'Код жазуу', lead:'AI жардамчылар менен программалоону тездетип, мүчүлүштүктөрдү тезирээк табасыз.', points:[
+      'Код автоматтык түзүү жана толуктоо',
+      'Мүчүлүштүктөрдү табуу жана оңдоо',
+      'Жаңы фреймворкторду тез үйрөнүү'
+    ]},
+    ideagen:{ icon:'💡', bg:'ib-purple', title:'Идея генерациялоо', lead:'Жаңы долбоор, бизнес же контент үчүн идеяларды AI менен тез табасыз.', points:[
+      'Брейнсторм үчүн AI жардамчы',
+      'Долбоор жана бизнес идеялары',
+      'Контент план түзүү'
+    ]}
+  };
+
+  const groups = {
+    ai: ['automation','analytics','content','design'],
+    tools: ['chatgpt','midjourney','stablediffusion','claude','notion','runway','canva','dalle'],
+    features: ['fromzero','practical','support','certificate'],
+    who: ['students','entrepreneurs','marketers','designers','developers','everyone'],
+    do: ['writetext','imagegen','videogen','dataanalysis','codegen','ideagen']
+  };
+  function findGroup(id){
+    for(const key in groups){ if(groups[key].includes(id)) return groups[key]; }
+    return [];
+  }
+
+  const params = new URLSearchParams(window.location.search);
+  const id = params.get('id');
+  const data = infoData[id];
+  const contentEl = document.getElementById('content');
+
+  if(data){
+    document.title = data.title + ' — KG VIP IT';
+    contentEl.innerHTML = `
+      <div class="detail-icon ${data.bg}">${data.icon}</div>
+      <h1>${data.title}</h1>
+      <p class="lead">${data.lead}</p>
+      <div class="points">
+        ${data.points.map(pt => `<div class="point"><span class="dot"></span><span>${pt}</span></div>`).join('')}
+      </div>
+      <a href="index.html#contact" class="btn btn-primary">Байланышуу</a>
+      <a href="index.html" class="btn btn-outline">Башкы бетке кайтуу</a>
+    `;
+
+    const relIds = findGroup(id).filter(x => x !== id).slice(0,4);
+    if(relIds.length){
+      document.getElementById('relatedWrap').style.display = 'block';
+      document.getElementById('relatedList').innerHTML = relIds.map(rid => {
+        const d = infoData[rid];
+        return `<a class="related-item" href="detail.html?id=${rid}"><div class="ri-icon ${d.bg}">${d.icon}</div>${d.title}</a>`;
+      }).join('');
+    }
+  } else {
+    contentEl.innerHTML = `
+      <div class="not-found">
+        <h1>Маалымат табылган жок</h1>
+        <p>Бул баракча жарактуу шилтеме менен ачылган жок.</p>
+        <a href="index.html" class="btn btn-primary">Башкы бетке кайтуу</a>
+      </div>
+    `;
+  }
+
+  // stagger point + related-item entrance delays
+  setTimeout(()=>{
+    document.querySelectorAll('.point').forEach((el,i)=>{
+      el.style.animationDelay = (0.22 + i*0.08) + 's';
+    });
+    document.querySelectorAll('.related-item').forEach((el,i)=>{
+      el.style.animationDelay = (0.15 + i*0.07) + 's';
+    });
+  }, 0);
+</script>
+
+</body>
+</html>
